@@ -1,3 +1,21 @@
-Welcome to the dcraft wiki!
+designCraft Web Platform (dcraft) is a free, open-source full stack server for web development.  
 
-Test edit
+Links
+-----
+
+[Downloads](Downloads)
+
+[Getting Started](Getting-Started)
+
+[Road Map](Road-Map)
+
+Documents
+---------
+
+[Configuration and Tenancy Model](Configuration)
+
+[Core Features](Core-Features)
+
+[Core Design](Core-Design)
+
+[Message Codes](Message-Codes)

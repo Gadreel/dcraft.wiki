@@ -1,0 +1,84 @@
+dcraft is well suited to integrating third-parties for additional features and for customization.  Any application you develop to dcraft guidelines should be able to incorporate applications developed by third-parties and also to incorporate customization by your customers.
+
+Although it is unlikely that your package name will conflict with third-parties, to be on the safe side developers are encouraged to register their packages with dcraft.  The current package registry:
+
+<table cellspacing="15" border="0">
+<tr>
+  <th>Name</th>
+  <th>Class Root</th>
+  <th>Abbrv</th>
+  <th>Message Codes</th>
+</tr>
+<tr>
+  <td>dcCore</td>
+  <td>dcraft</td>
+  <td>dc</td>
+  <td>1-39,999<br/>50,000-79,999</td>
+</tr>
+<tr>
+  <td>dcTest</td>
+  <td>dcraft</td>
+  <td>dct</td>
+  <td>40,000-49,999<br/>90,000-99,999</td>
+</tr>
+<tr>
+  <td>z*</td>
+  <td>*</td>
+  <td>z*</td>
+  <td>80,000-89,999</td>
+</tr>
+<tr>
+  <td>etlCore</td>
+  <td>etime</td>
+  <td>etl</td>
+  <td>100,000-149,999</td>
+</tr>
+<tr>
+  <td>dcWeb</td>
+  <td>dcraft</td>
+  <td>dcw</td>
+  <td>150,000-199,999</td>
+</tr>
+<tr>
+  <td>dcCms</td>
+  <td>dcraft</td>
+  <td>dcm</td>
+  <td>200,000-249,999</td>
+</tr>
+<tr>
+  <td>dcDashboard</td>
+  <td>dcraft</td>
+  <td>dcd</td>
+  <td>250,000-299,999</td>
+</tr>
+<tr>
+  <td>dcInterchange</td>
+  <td>dcraft</td>
+  <td>dci</td>
+  <td>300,000-349,999</td>
+</tr>
+<tr>
+  <td>sdCore</td>
+  <td>sd</td>
+  <td>sd</td>
+  <td>350,000-399,999</td>
+</tr>
+<tr>
+  <td>ncc*</td>
+  <td>ncc</td>
+  <td>ncc</td>
+  <td>400,000-449,999</td>
+</tr>
+<tr>
+  <td>dcTask*</td>
+  <td>dcraft</td>
+  <td>dct</td>
+  <td>500,000-599,999</td>
+</tr>
+<tr>
+  <td>dcFile*</td>
+  <td>dcraft</td>
+  <td>dcf</td>
+  <td>600,000-699,999</td>
+</tr>
+</table>
