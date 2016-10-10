@@ -14,6 +14,8 @@ Documents
 
 [Configuration and Tenancy Model](Configuration)
 
+[Web Tag Reference](Web-Tag-Reference)
+
 [Core Features](Core-Features)
 
 [Core Design](Core-Design)
