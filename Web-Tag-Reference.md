@@ -154,10 +154,18 @@ TODO
 #### Attributes
 
 - Account: Optional, defaults to Facebook. Name of the Site's account to use
+- Count: number of items to list
+
+TODO move configure, examples, details too specific page
 
 #### Configure
 
 
+``` xml
+<Catalog Name="Facebook">
+	<Settings NodeId="nodeid" AccessToken="token" CachePeriod="seconds between checks, default 900" />
+</Catalog>
+```
 
 #### Examples
 
@@ -167,9 +175,9 @@ TODO
 
 calls
 
-S: dcmCmsSocial
+S: dcmSocialMedia
 F: Facebook
-O: Listing
+O: Feed
 
 returns
 
@@ -242,8 +250,20 @@ becomes
 
 ### dcm.Instagram
 
+TODO document
+
 ### dcm.Twitter
 
-### dc.QotD
+TODO not coded
 
-### dc.ServerInfo
+### dcm.TwitterTimelineLoader
+
+Unlike the Twitter tag this uses the Twitter Javascript to load the feed - an easier approach to loading.
+
+TODO document
+
+### dcm.ManagedForm
+
+### dcm.QotD
+
+### dcm.ServerInfo

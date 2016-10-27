@@ -1,11 +1,15 @@
 TODO
 
+## Server Level
+
+- [catalog](/Configuration-Catalog)
+
 ## Tenant Level
 
 Features:
 
 - data
-- data types
+- schema (data types)
 - data protection/crypto
 - services
 - trust managers
@@ -28,6 +32,8 @@ Details about config
 - locale config
 - domain name linking
 - certificates
+- dictionary
+- [catalog](/Configuration-Catalog)
 
 ### Site Settings
 
