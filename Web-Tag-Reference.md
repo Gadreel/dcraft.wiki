@@ -148,12 +148,107 @@ TODO
 **Articles**
 
 
-### dcm.Facebook
+#### Research
 
+```
+see LWV and DGA
+
+new SelectDirectRequest()
+	.withTable("dcmFeed")
+	.withSelect(new SelectFields()
+		.withField("Id")
+		.withField("dcmPath", "Path")
+		.withSubField("dcmFields", "Published.en", "Published")
+		.withSubField("dcmFields", "StartAt.en", "StartAt")
+		.withSubField("dcmFields", "TimeZone.en", "TimeZone")
+		.withSubField("dcmFields", "Title.en", "Title")
+		.withSubField("dcmFields", "Category.en", "Category")
+		.withSubField("dcmFields", "Link.en", "Link")
+		.withSubField("dcmFields", "Description.en", "Description")
+		.withSubField("dcmFields", "Details.en", "Details")
+)
+.withCollector(new CollectorFunc("dcmFeedScan").withExtra(new RecordStruct()
+	.withField("Channel", "Calendar")
+	.withField("Reverse", true)
+	.withField("FromDate", new LocalDate().minusDays(1))
+)),
+
+
+new SelectDirectRequest()
+	.withTable("dcmFeed")
+	.withSelect(new SelectFields()
+		.withField("Id")
+		.withField("dcmPath", "Path")
+		.withSubField("dcmFields", "Published.en", "Published")
+		.withSubField("dcmFields", "Title.en", "Title")
+		.withSubField("dcmFields", "Image.en", "Image")
+		.withSubField("dcmFields", "Description.en", "Description")
+		.withSubField("dcmFields", "Apprentice.en", "Apprentice")
+)
+.withCollector(new CollectorFunc("dcmFeedScan").withExtra(new RecordStruct()
+	.withField("Channel", "Case-Studies")
+	.withField("Max", 100)			// TODO next page / archive support
+)),
+
+
+** uses tags			
+
+new SelectDirectRequest()
+	.withTable("dcmFeed")
+	.withSelect(new SelectFields()
+		.withField("Id")
+		.withField("dcmPath", "Path")
+		.withField("dcmContentTags", "Tags")
+		.withSubField("dcmFields", "Published.en", "Published")
+		.withSubField("dcmFields", "Title.en", "Title")
+		.withSubField("dcmFields", "Image.en", "Image")
+		.withSubField("dcmFields", "Description.en", "Description")
+)
+.withCollector(new CollectorFunc("dcmFeedScan").withExtra(new RecordStruct()
+	.withField("Channel", "Blog")
+	.withField("Max", 100)			// TODO next page / archive support
+)),
+	
+	
+
+new SelectDirectRequest()
+	.withTable("dcmFeed")
+	.withSelect(new SelectFields()
+		.withField("Id")
+		.withField("dcmPath", "Path")
+		.withSubField("dcmFields", "Published.en", "Published")
+		.withSubField("dcmFields", "StartAt.en", "StartAt")
+		.withSubField("dcmFields", "EndAt.en", "EndAt")
+		.withSubField("dcmFields", "TimeZone.en", "TimeZone")
+		.withSubField("dcmFields", "Title.en", "Title")
+		.withSubField("dcmFields", "Where.en", "Where")
+		//.withSubField("dcmFields", "Description.en", "Description")
+)
+.withWhere(
+	new WhereEqual(new WhereField("dcmFields", "Public.en"), "yes")
+)
+.withCollector(new CollectorFunc("dcmFeedScan").withExtra(new RecordStruct()
+	.withField("Channel", "Calendar")
+	.withField("Reverse", true)
+	.withField("FromDate", new LocalDate().minusDays(0))
+	.withField("Max", 20)
+)),
+```		
+
+### dcm.SocialMediaIcon
 
 #### Attributes
 
-- Account: Optional, defaults to Facebook. Name of the Site's account to use
+- For: Social Media service to link (Facebook, Instagram, Houzz, LinkedIn, Yelp)
+- Alternate: Optional, defaults to Facebook. Name of the alternate account to use
+- Icon: Optional, override the default icon for the service
+
+
+### dcm.Facebook
+
+#### Attributes
+
+- Alternate: Optional, defaults to Facebook. Name of the alternate account to use
 - Count: number of items to list
 
 TODO move configure, examples, details too specific page

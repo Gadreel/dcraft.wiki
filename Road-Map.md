@@ -88,7 +88,7 @@
 
 - Better handling of spaces in MD, don’t error on XML comments in MD.  Adding period after a link in MD is causing a space to be added.
 
-- Better handling of spaces in MD so that **Label:** [link copy](/link) works
+- Better handling of spaces in MD so that \*\*Label:\*\* \[link copy\]\(/link\) works
 
 - MD processing - don't treat comments as HTML, don't give parse errors with them
 
@@ -144,7 +144,7 @@
 
 - File Access rules for Files and Galleries sections, limit access to certain folders.  Folder based, no file based, security.  Allow rules only, no Deny.  Simple access rules - none, read only, read and write.
 
-- Bulk Emailer feature
+- Bulk Emailer feature.  Bounce Tracker.
 
 - Queue email sending and recovery
 
@@ -218,6 +218,7 @@
 
 ### 1.4
 
+- eCommerce module based on dcmStore features (be sure order is not placed if payment fails)
 
 ### 1.5
 
