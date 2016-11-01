@@ -2,27 +2,13 @@
 
 ### 0.9.6 Nov 2016
 
-- Update dependency libraries
+#### In Test
 
 - Form Validation – improve errors for Y/N, textarea, radio and check lists
-
-- Date and Time picker controls for UI
-
-- In CMS feed, we need to try checking up folder levels automatically so that a CMS page can operate with parameters but can keep the option of override pages also
-
-- Check for Form Changes before leaving a page – in base page and the in CMS (there first)
-
-- Add a task tracking feature so that users can start uploads or image conversions and then move on – while still seeing the progress bar (don’t reload page if tracking foreground task)
 
 - Event Driven Actions per Tenant
 
 - Better Email Templating
-
-- Allow Tenant to come online only after Tenant is fully loaded
-
-- Consolidate file transfer into buckets (in CMS service), too many options now
-
-- Demo multi-sites and config
 
 - Subsite (or mini-site) support is present but untested, need to validate the feature and enable it in the CMS 
 
@@ -32,13 +18,21 @@
 
 - Load JS after loading page - so _dcui=html mode is quicker to load?
 
-- Use canonical urls on prod - https://support.google.com/webmasters/answer/139066?hl=en
-
 - Enable the main (social media) meta tags
 
-- New CMS
-
 - PUI dialog support
+
+- Test unicode chars (heart) in page title
+
+- Single body div
+
+#### In Development
+
+- Add a task tracking feature so that users can start uploads or image conversions and then move on – while still seeing the progress bar (don’t reload page if tracking foreground task)
+
+- Consolidate file transfer into buckets (in CMS service), too many options now
+
+- New CMS
 
 - PUI merge CMS layer into main (dcWeb-2) module (except for menus)
 
@@ -50,11 +44,23 @@
 
 - New mobile menu
 
-- Test unicode chars (heart) in page title
+- Use canonical urls on prod - https://support.google.com/webmasters/answer/139066?hl=en
 
-- Single body div
+#### Outstanding
+
+- Date and Time picker controls for UI
+
+- Check for Form Changes before leaving a page – in base page and the in CMS (there first)
+
+- Allow Tenant to come online only after Tenant is fully loaded
+
+- Demo multi-sites and config
+
+- In CMS feed, we need to try checking up folder levels automatically so that a CMS page can operate with parameters but can keep the option of override pages also
 
 - Fix web context path so that it points to the current path in WebSite - if the path has been shortened for dynamics  (maybe, but don't send to client because it needs separate entry for each full path - CMS needs the internal path though, so include real path somewhere in the return)
+
+- Update dependency libraries
 
 ### 0.9.7 Jan 2017
 
