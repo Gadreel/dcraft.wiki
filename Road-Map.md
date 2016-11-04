@@ -46,19 +46,25 @@
 
 - Use canonical urls on prod - https://support.google.com/webmasters/answer/139066?hl=en
 
+- Fix issues with Sessions.  Seems to change session after reconnecting to server when signed in.  See dc.io tab on sessions   (SimpleSessionTracker can hold last 10,000 sessions, DatabaseSessionTracker uses local db lookup and can hold indefinite)
+
+- New Session handling - session is alive as long as there is a connection to browser, each connection hooks up to the session and then unregisters on die.  Still have backend sessions with keep alive
+
 #### Outstanding
+
+- Mobile menu controls in dc
+
+- Menu controls (automatically highlight)
 
 - Date and Time picker controls for UI
 
 - Check for Form Changes before leaving a page – in base page and the in CMS (there first)
 
-- Allow Tenant to come online only after Tenant is fully loaded
-
-- Demo multi-sites and config
-
 - In CMS feed, we need to try checking up folder levels automatically so that a CMS page can operate with parameters but can keep the option of override pages also
 
 - Fix web context path so that it points to the current path in WebSite - if the path has been shortened for dynamics  (maybe, but don't send to client because it needs separate entry for each full path - CMS needs the internal path though, so include real path somewhere in the return)
+
+- Demo multi-sites and config
 
 - Update dependency libraries
 
@@ -71,6 +77,8 @@
 - Language support is somewhat tested but should be validated and enabled in the CMS
 
 - lang and chron support/plan see dc.io tab
+
+- Allow Tenant to come online only after Tenant is fully loaded
 
 - Improve CMS edit/galleries/ImageDetail and EditVariation
 
@@ -100,10 +108,6 @@
 
 - Ability to edit Page Class via CMS as well
 
-- Fix issues with Sessions.  Seems to change session after reconnecting to server when signed in.  See dc.io tab on sessions
-
-- New Session handling - session is alive as long as there is a connection to browser, each connection hooks up to the session and then unregisters on die.  Still have backend sessions with keep alive
-
 - Confirm that user RPC requests and sessions can survive a server restart
 
 - Bucket table - table of tokens and who has access to the bucket (who has access is in json too)
@@ -127,6 +131,8 @@
 - Plugin protocol support for dc.pui links so To="cms:[menu]:[path]" or To="dialog:[path]" or even To="page:[path]" and of course move the http/https handler into this area
 
 - custom web tags
+
+- improve file caching so that each module has its own cache and loads entirely at start.  lowercase the file names for matching.  also load all files under www, but not under other folders (files and galleries) so that file names can quickly match and be case insensitive (except for the feed title in blog or event, etc).
 
 - Make it so that certain dc* tags cannot be used in CMS (MD) page parts - such as the `<Where />` feature for the feed loader - due to security? Or maybe not…editor status may be enough
 
