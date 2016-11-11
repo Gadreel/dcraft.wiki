@@ -26,6 +26,18 @@
 
 - Single body div
 
+- Fix issues with Sessions.  Seems to change session after reconnecting to server when signed in.  See dc.io tab on sessions   (SimpleSessionTracker can hold last 10,000 sessions, DatabaseSessionTracker uses local db lookup and can hold indefinite)
+
+- New Session handling - session is alive as long as there is a connection to browser, each connection hooks up to the session and then unregisters on die.  Still have backend sessions with keep alive.  You can pick your own session id and code (pick it outside of a browser, in browser the session secret code is HTTP only) but it comes at a trust penalty.
+
+- ManagedForm - link to event - link to email - store in DB with list of who has access to it
+
+- Uploader Control (fix file name so no bad chars)
+
+- ManagedForm Uploader Control - link to event - link to email attachments
+
+- PUI merge CMS layer into main (dcWeb-2) module (except for menus)
+
 #### In Development
 
 - Add a task tracking feature so that users can start uploads or image conversions and then move on – while still seeing the progress bar (don’t reload page if tracking foreground task)
@@ -34,28 +46,6 @@
 
 - New CMS
 
-- PUI merge CMS layer into main (dcWeb-2) module (except for menus)
-
-- ManagedForm - link to event - link to email - store in DB with list of who has access to it
-
-- Uploader Control (fix file name so no bad chars)
-
-- ManagedForm Uploader Control - link to event - link to email attachments
-
-- New mobile menu
-
-- Use canonical urls on prod - https://support.google.com/webmasters/answer/139066?hl=en
-
-- Fix issues with Sessions.  Seems to change session after reconnecting to server when signed in.  See dc.io tab on sessions   (SimpleSessionTracker can hold last 10,000 sessions, DatabaseSessionTracker uses local db lookup and can hold indefinite)
-
-- New Session handling - session is alive as long as there is a connection to browser, each connection hooks up to the session and then unregisters on die.  Still have backend sessions with keep alive
-
-#### Outstanding
-
-- Mobile menu controls in dc
-
-- Menu controls (automatically highlight)
-
 - Date and Time picker controls for UI
 
 - Check for Form Changes before leaving a page – in base page and the in CMS (there first)
@@ -63,6 +53,8 @@
 - In CMS feed, we need to try checking up folder levels automatically so that a CMS page can operate with parameters but can keep the option of override pages also
 
 - Fix web context path so that it points to the current path in WebSite - if the path has been shortened for dynamics  (maybe, but don't send to client because it needs separate entry for each full path - CMS needs the internal path though, so include real path somewhere in the return)
+
+#### Outstanding
 
 - Demo multi-sites and config
 
@@ -78,6 +70,8 @@
 
 - lang and chron support/plan see dc.io tab
 
+- Use canonical urls on prod - https://support.google.com/webmasters/answer/139066?hl=en
+
 - Allow Tenant to come online only after Tenant is fully loaded
 
 - Improve CMS edit/galleries/ImageDetail and EditVariation
@@ -88,7 +82,11 @@
 
 - Image Viewer Control – full screen, next/prev, text slides, mobile friendly, desc/copy
 
+- Package Name="dc/dcCms-2"  > automatically include dcm.app.js and dcm.app.css
+
 - Improve and automate site indexing, in database and sitemap (in database, possibly index images on keywords too)
+
+- ManagedForm - store in DB with list of who has access to it
 
 - Improve root tenant/root user access to webserver, make it easier to setup new server and easier to add/manage tenants
 
@@ -125,6 +123,8 @@
 - Sitemap and Feed Index from nightly processing (see dc.io tab)
 
 - New CMS - tasks list for tracking - with progress, multi-upload images and files, programming points for buckets
+
+- review enhancements to Tasks, such as https://dzone.com/articles/lightweight-workflow-like-execution-usingnbspdexec
 
 ### 0.9.8 Mar 2017
 
