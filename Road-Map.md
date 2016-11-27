@@ -152,6 +152,8 @@
 
 - fix database ReIndex command, fails on Prod
 
+- integrate Google https://www.google.com/recaptcha/intro/index.html widget, especially for managed forms
+
 ### 0.9.9 May 2017
 
 - File Access rules for Files and Galleries sections, limit access to certain folders.  Folder based, no file based, security.  Allow rules only, no Deny.  Simple access rules - none, read only, read and write.
@@ -185,6 +187,8 @@
 - Repository.  Deployment plans.  See dc.io tab.
 
 - Document best code practices.  See dc.io tab.
+
+- Find link tool so that when a page or image is renamed we can assist the user in finding places within the CMS where the link is used (and should be manually replaced?).
 
 ### 1.0 Sep 2017
 
