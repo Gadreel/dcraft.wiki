@@ -174,6 +174,8 @@
 
 - domain loading in idle mode, doesn't run schedule or go live, but can be accessed and run by SysAdmin
 
+- review http://www.scylladb.com/
+
 ### 0.9.10 July 2017
 
 - Need a logger feature for sensitive info - keep task id in log, but only put in server log not return to session user
@@ -211,6 +213,8 @@
 - Database UI to query and update the database
 
 - A builder for dcDB in Groovy - https://dzone.com/articles/a-basic-builder-with-groovy
+
+- consider command line interface updates - probably related to https://github.com/mabe02/lanterna.  though see if https://sourceforge.net/projects/javacurses/ or other libraries exist.  Good reference for some approaches starts here: https://dzone.com/articles/interactive-console-applications-in-java
 
 - Although reverseSubquery seems to work, subquery did not - it returned a scalar value not a list of records (with a single select field)
 
