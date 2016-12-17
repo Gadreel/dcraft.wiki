@@ -226,7 +226,7 @@ TODO
 	<div class="event-title"><h3>@val|Field|Title@</h3></div>
 	<div class="event-date">@val|Field|StartAt@</div>
 	<dc.Markdown class="event-content"><![CDATA[@val|Part|article@]]></dc.Markdown>
-</dcm.Feed>
+</dcm.FeedDetail>
 ```
 
 uses a FeedAdapter to get Field and Part
