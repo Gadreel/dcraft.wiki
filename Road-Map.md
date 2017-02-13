@@ -1,8 +1,6 @@
 ## Plan
 
-### 0.9.6 Nov 2016
-
-#### In Test
+### 0.9.6 Mar 2017
 
 - Form Validation – improve errors for Y/N, textarea, radio and check lists
 
@@ -38,37 +36,37 @@
 
 - PUI merge CMS layer into main (dcWeb-2) module (except for menus)
 
-#### In Development
-
 - Add a task tracking feature so that users can start uploads or image conversions and then move on – while still seeing the progress bar (don’t reload page if tracking foreground task)
 
 - Consolidate file transfer into buckets (in CMS service), too many options now
 
 - New CMS
 
-- Date and Time picker controls for UI
-
-- Check for Form Changes before leaving a page – in base page and the in CMS (there first)
-
 - In CMS feed, we need to try checking up folder levels automatically so that a CMS page can operate with parameters but can keep the option of override pages also
 
 - Fix web context path so that it points to the current path in WebSite - if the path has been shortened for dynamics  (maybe, but don't send to client because it needs separate entry for each full path - CMS needs the internal path though, so include real path somewhere in the return)
 
-#### Outstanding
+- New CMS - tasks list for tracking - with progress, multi-upload images and files, programming points for buckets
 
 - Demo multi-sites and config
 
 - Update dependency libraries
 
-### 0.9.7 Jan 2017
+### 0.9.7 May 2017
+
+- Date and Time picker controls for UI
+
+- Check for Form Changes before leaving a page – in base page and the in CMS (there first)
 
 - For common DB features have a LoadRecord like option that is LoadTenantSettings - puts the tenant id and table name in for you
 
-- Finish and demo language features.  Demo with Pig-Latin and Reverse English.
+- Finish and demo language features.  Demo with Pig-Latin and Reverse English. Support CMS language and site language that are separate.
 
 - Language support is somewhat tested but should be validated and enabled in the CMS
 
 - lang and chron support/plan see dc.io tab
+
+- support multi-language in the .md format
 
 - Use canonical urls on prod - https://support.google.com/webmasters/answer/139066?hl=en
 
@@ -90,7 +88,9 @@
 
 - Improve root tenant/root user access to webserver, make it easier to setup new server and easier to add/manage tenants
 
-- And ability to disable or remove a tenant
+- And ability to disable or remove a tenant - add to <Web> a LockPage that forces all .html requests to go to LockPage instead of to /Home or where ever
+
+- support custom 404 page
 
 - Configure tenant level badges so that Admins can edit user badges (security levels)
 
@@ -106,13 +106,13 @@
 
 - Ability to edit Page Class via CMS as well
 
+- Page Public via CMS also, but cannot override what developer sets in .html
+
 - Confirm that user RPC requests and sessions can survive a server restart
 
 - Bucket table - table of tokens and who has access to the bucket (who has access is in json too)
 
 - CMS edit feed publish in the Site timezone
-
-- For common DB features have a LoadRecord like option that is LoadTenantSettings - puts the tenant id and table name in for you
 
 - Feeds with Badges (in site config) for auto edit detection - Feeds also need a script backend for greater control and authorization for each feature
 
@@ -122,11 +122,11 @@
 
 - Sitemap and Feed Index from nightly processing (see dc.io tab)
 
-- New CMS - tasks list for tracking - with progress, multi-upload images and files, programming points for buckets
-
 - review enhancements to Tasks, such as https://dzone.com/articles/lightweight-workflow-like-execution-usingnbspdexec
 
-### 0.9.8 Mar 2017
+- Update dependency libraries, especially Rocks
+
+### 0.9.8 Aug 2017
 
 - Plugin protocol support for dc.pui links so To="cms:[menu]:[path]" or To="dialog:[path]" or even To="page:[path]" and of course move the http/https handler into this area
 
@@ -154,7 +154,7 @@
 
 - integrate Google https://www.google.com/recaptcha/intro/index.html widget, especially for managed forms
 
-### 0.9.9 May 2017
+### 0.9.9 Nov 2017
 
 - File Access rules for Files and Galleries sections, limit access to certain folders.  Folder based, no file based, security.  Allow rules only, no Deny.  Simple access rules - none, read only, read and write.
 
@@ -176,7 +176,7 @@
 
 - review http://www.scylladb.com/
 
-### 0.9.10 July 2017
+### 0.9.10 
 
 - Need a logger feature for sensitive info - keep task id in log, but only put in server log not return to session user
 
@@ -192,7 +192,7 @@
 
 - Find link tool so that when a page or image is renamed we can assist the user in finding places within the CMS where the link is used (and should be manually replaced?).
 
-### 1.0 Sep 2017
+### 1.0 
 
 - self monitoring and reporting reports
 
