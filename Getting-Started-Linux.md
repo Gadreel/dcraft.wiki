@@ -1,3 +1,5 @@
+For Linux or macOS installs.
+
 #### Step 1) Get Java 8 SE
 
 Install Java 8 via your package manager or directly from Oracle:

@@ -1,11 +1,8 @@
 ### Demo TOC
 
-[Install Linux or macOS](#linux-and-os-x)  
-[Run Web Demo](#web-demo)  
-
 There is no official product yet, this page focuses on how to run our demo.
 
-### Linux and OS X
+### Linux and macOS
 
 Install and configure per these [instructions](Getting-Started-Linux).  
 
