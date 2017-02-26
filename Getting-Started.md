@@ -1,5 +1,3 @@
-### Demo TOC
-
 There is no official product yet, this page focuses on how to run our demo.
 
 ### Linux and macOS

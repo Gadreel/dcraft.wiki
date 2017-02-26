@@ -125,201 +125,137 @@ dcf.HorizCheckGroup
 dcf.CheckInput
 
 
+### dcf.ManagedForm
+
+
 ## Enhanced CMS Tags
 
-TODO
+### dcm.BasicCarousel
+
+#### Attributes
+
+- Gallery: path to the gallery from which all images will load. No default.
+- Show: name of the show in the gallery to draw content from. No default.
+- PathPart: as an alternative to `Show` use the URL to determine the name of the show to use. Use `Show` if URL part not found.
+- Period: time to show the slides in ms, defaults to 3500
+- Preload: `true` or `false` - show a ghost of the image before it fully loads. Ghost is embedded into the page and may increase page load time, but will show something until JavaScript can load the real image. Default is false.
+- AuthTags: comma list of who can edit this feed. Default authorizations are `Editor`, `Admin` and `Developer`.
+
+#### Examples
+
+Use the shows in `/carousel` gallery for image source. Use the 1st part of the URL (`About` for `/About` or `Home` for `/Home`) or if there is bo part then use `Home` (i.e. for URL `/`)
+
+``` XML
+<dcm.BasicCarousel Gallery="/carousel" Show="Home" PathPart="1">
+```
+
+TODO details about galleries, shows and preloads
+
+### dcm.Facebook
+
+Includes an Facebook feed directly into the local document so that full styling is available.
+
+#### Attributes
+
+- Alternate: Optional, defaults to Facebook. Name of the alternate account to use
+- Count: number of items to list. Defaults to 3.
+
+Overview of how social media feeds work [here.](dcm-Social-Media) More details and examples of the `dcm.Facebook` tag [here.](Web-Tag-Reference-dcm.Facebook) 
+
+#### Examples
+
+Show the latest five posts.
+
+``` xml
+<dcm.Facebook Count="5" />
+```
 
 ### dcm.Feed
 
 #### Attributes
 
+- Channel: name of the feed to draw content from. No default.
+- Start: An [ISO 8601 duration](https://en.wikipedia.org/wiki/ISO_8601#Durations) indicating how far in the past (-) or future to start reading this feed from. Default is now.
+- Reverse: `true` or `false` - show the oldest first, going forward in time (`false` = show newest first, going backward in time). Default is false.
+- Max: max entries to show, starting from `Start`, defaults to 100
+- AuthTags: comma list of who can edit this feed. Default authorizations are `Editor`, `Admin` and `Developer`.
 
 #### Examples
 
-**Blog**
+Read from the `Blog` feed show the newest first, going back in time, starting with now. Show all blog entries (up to 100).
 
-
-**Event Listing**
-
-
-**Schedule**
-
-
-**Articles**
-
-
-#### Research
-
-**LWV HOME BLOG FEED**
-
-- Show the latest first, going back in time.
-- Do not show entires more than 1 day in the future
-- Show max of 2 entries
-
-```
-<dcm.Feed Channel="Blog" Start="P1D" Max="2">
-	<a class="ui-link" href="/Blog/@val|Field|Slug@">
-		<h3>@val|Field|Title@</h3>
-		<img src="@val|Field|Image@" />
-		<dc.Markdown><![CDATA[@val|Field|Summary@ [Read More](/Blog/@val|Field|Slug@)]]></dc.Markdown>
-	</a>
+``` XML
+<dcm.Feed Channel="Blog">
+	<Template><![CDATA[
+		<dc.Link class="blog-entry" Page="/Blog@val|Path@">
+			<div class="blog-title"><h3>@val|Field|Title@</h3></div>
+			<div class="blog-content">@val|Field|Description@</div>
+		</dc.Link>
+	]]></Template>
+	<MissingTemplate><![CDATA[
+		<dc.Link class="blog-entry">
+			<div class="blog-content">There are no blogs at this time.</div>
+		</dc.Link>
+	]]></MissingTemplate>
 </dcm.Feed>
 ```
 
-**LWV HOME SCHEDULE FEED**
+Read from the `Announcements` feed show the oldest first, going forward in time, starting with yesterday. Show no more than 12 entries.
 
-- Show the oldest first, going forward in time
-- Do not show entries that have already passed
-- Show max of 5 entries
-
-```
-<dcm.Feed Channel="Schedule" Reverse="true" Start="P0D" Max="5">
-	<p>
-		@val|Field|StartAt|tdfmt:MMMM~dd yyyy@ @val|HasField|EndAt|-@ @val|Field|EndAt|tdfmt|MMMM~dd@
-
-		<a class="ui-link" href="/Schedule">
-			@val|Field|Title@
-		</a>
-	</p>
+``` XML
+<dcm.Feed Channel="Announcements" Reverse="true" Start="-P1D" Max="12">
+	<Template><![CDATA[
+		<dc.Link class="announcement-entry" Page="/Announcements@val|Path@">
+			<div class="announcement-title"><h3>@val|Field|Title@</h3></div>
+			<div class="announcement-content">@val|Field|Description@</div>
+		</dc.Link>
+	]]></Template>
+	<MissingTemplate><![CDATA[
+		<dc.Link class="announcement-entry">
+			<div class="announcement-content">There are no announcements at this time.</div>
+		</dc.Link>
+	]]></MissingTemplate>
 </dcm.Feed>
 ```
 
-**LWV HOME NEWS FEED**
+More details and examples of the `dcm.Feed` tag [here.](Web-Tag-Reference-dcm.Feed) Overview of how feeds work [here.](dcm-Feeds)
 
-- Show the latest first, going back in time.
-- Do not show entires more than 1 day in the future
-- Show max of 2 entries
+### dcm.FeedDetail
 
-```
-<dcm.Feed Channel="News" Start="P1D" Max="2">
-	<div>
-		<a class="ui-link" href="/News/@val|Field|Slug@">
-			<h3>@val|Field|Title@</h3>
-			<img src="@val|Field|Image@" />
-			<dc.Markdown><![CDATA[@val|Field|Summary@ [Read More](/News/@val|Field|Slug@)]]></dc.Markdown>
-		</a>
-	</div>
-</dcm.Feed>
-```
+#### Attributes
 
-**MEM HOME EVENTS FEED**
+- Channel: name of the feed to draw content from. No default.
+- PageMain: `true` or `false` - copy the description, title, keywords, etc into the page meta data. In other words - is this the main article for the page.
+- PathPart: part of the URL that holds the path to the Feed entry.
+- AuthTags: comma list of who can edit this feed. Default authorizations are `Editor`, `Admin` and `Developer`.
 
-- Show the oldest first, going forward in time
-- Do not show entires more than 1 day in the past
-- Show max of 12 entries
-- Same code used on Calendar page for second column
+#### Examples
 
-```
-<dcm.Feed Channel="Calendar" Reverse="true" Start="-P1D" Max="2">
-	<dc.Link class="event-entry" Page="/Calendar/@val|Path@">
-		<div class="event-title"><h3>@val|Field|Title@</h3></div>
-		<div class="event-date">@val|Field|StartAt@</div>
-		<dc.Markdown class="event-content"><![CDATA[@val|Field|Description@ [Read More](/News/@val|Field|Slug@)]]></dc.Markdown>
-	</dc.Link>
-</dcm.Feed>
-```
+Read from the URL to get the page of the feed entry to show. For example `/Announcements/Free-Beer` will cause the article `Free-Beer` to load from the `Announcements` feed. This will be the main article for the page so load the page meta data from the article.
 
-**MEM EVENT DETAIL FEED**
-
-```
-<dcm.FeedDetail Channel="Calendar" PathPart="1" PageMain="true">
-	<div class="event-title"><h3>@val|Field|Title@</h3></div>
-	<div class="event-date">@val|Field|StartAt@</div>
-	<dc.Markdown class="event-content"><![CDATA[@val|Part|article@]]></dc.Markdown>
+``` XML
+<dcm.FeedDetail Channel="Announcements" PathPart="1" PageMain="true">
+	<Template><![CDATA[
+		<div class="announcement-title"><h2>@val|Field|Title@</h2></div>
+		<dc.PagePart For="content" Channel="Announcements" Path="@val|Path@">
+			<dc.Markdown class="announcement-content">*![CDATA[@val|Part|content@]]*</dc.Markdown>
+		</dc.PagePart>
+	]]></Template>
+	<MissingTemplate><![CDATA[
+		<div class="announcement-title"><h2>No Announcement Found</h2></div>
+		<div class="announcement-content">The path you have selected does not link to an announcement.</div>
+	]]></MissingTemplate>
 </dcm.FeedDetail>
-```
-
-uses a FeedAdapter to get Field and Part
-
-if PageMain then replace Page attributes with feed's Title, KeyWords, Description, Image 
-
 
 ```
-see LWV and DGA
 
-new SelectDirectRequest()
-	.withTable("dcmFeed")
-	.withSelect(new SelectFields()
-		.withField("Id")
-		.withField("dcmPath", "Path")
-		.withSubField("dcmFields", "Published.en", "Published")
-		.withSubField("dcmFields", "StartAt.en", "StartAt")
-		.withSubField("dcmFields", "TimeZone.en", "TimeZone")
-		.withSubField("dcmFields", "Title.en", "Title")
-		.withSubField("dcmFields", "Category.en", "Category")
-		.withSubField("dcmFields", "Link.en", "Link")
-		.withSubField("dcmFields", "Description.en", "Description")
-		.withSubField("dcmFields", "Details.en", "Details")
-)
-.withCollector(new CollectorFunc("dcmFeedScan").withExtra(new RecordStruct()
-	.withField("Channel", "Calendar")
-	.withField("Reverse", true)
-	.withField("FromDate", new LocalDate().minusDays(1))
-)),
+TODO more explanation required.
 
+More details and examples of the `dcm.Feed` tag [here.](Web-Tag-Reference-dcm.Feed) Overview of how feeds work [here.](dcm-Feeds)
 
-new SelectDirectRequest()
-	.withTable("dcmFeed")
-	.withSelect(new SelectFields()
-		.withField("Id")
-		.withField("dcmPath", "Path")
-		.withSubField("dcmFields", "Published.en", "Published")
-		.withSubField("dcmFields", "Title.en", "Title")
-		.withSubField("dcmFields", "Image.en", "Image")
-		.withSubField("dcmFields", "Description.en", "Description")
-		.withSubField("dcmFields", "Apprentice.en", "Apprentice")
-)
-.withCollector(new CollectorFunc("dcmFeedScan").withExtra(new RecordStruct()
-	.withField("Channel", "Case-Studies")
-	.withField("Max", 100)			// TODO next page / archive support
-)),
+### dcm.Instagram
 
-
-** uses tags			
-
-new SelectDirectRequest()
-	.withTable("dcmFeed")
-	.withSelect(new SelectFields()
-		.withField("Id")
-		.withField("dcmPath", "Path")
-		.withField("dcmContentTags", "Tags")
-		.withSubField("dcmFields", "Published.en", "Published")
-		.withSubField("dcmFields", "Title.en", "Title")
-		.withSubField("dcmFields", "Image.en", "Image")
-		.withSubField("dcmFields", "Description.en", "Description")
-)
-.withCollector(new CollectorFunc("dcmFeedScan").withExtra(new RecordStruct()
-	.withField("Channel", "Blog")
-	.withField("Max", 100)			// TODO next page / archive support
-)),
-	
-	
-
-new SelectDirectRequest()
-	.withTable("dcmFeed")
-	.withSelect(new SelectFields()
-		.withField("Id")
-		.withField("dcmPath", "Path")
-		.withSubField("dcmFields", "Published.en", "Published")
-		.withSubField("dcmFields", "StartAt.en", "StartAt")
-		.withSubField("dcmFields", "EndAt.en", "EndAt")
-		.withSubField("dcmFields", "TimeZone.en", "TimeZone")
-		.withSubField("dcmFields", "Title.en", "Title")
-		.withSubField("dcmFields", "Where.en", "Where")
-		//.withSubField("dcmFields", "Description.en", "Description")
-)
-.withWhere(
-	new WhereEqual(new WhereField("dcmFields", "Public.en"), "yes")
-)
-.withCollector(new CollectorFunc("dcmFeedScan").withExtra(new RecordStruct()
-	.withField("Channel", "Calendar")
-	.withField("Reverse", true)
-	.withField("FromDate", new LocalDate().minusDays(0))
-	.withField("Max", 20)
-)),
-```		
-
-### dcm.SocialMediaIcon
+Includes an Instagram feed directly into the local document so that full styling is available.
 
 #### Attributes
 
@@ -327,122 +263,52 @@ new SelectDirectRequest()
 - Alternate: Optional, defaults to Facebook. Name of the alternate account to use
 - Icon: Optional, override the default icon for the service
 
+#### Examples
 
-### dcm.Facebook
+Overview of how social media feeds work [here.](dcm-Social-Media) More details and examples of the `dcm.Instagram` tag [here.](Web-Tag-Reference-dcm.Instagram) 
+
+### dcm.QotD
+
+TODO
+
+### dcm.ServerInfo
+
+TODO
+
+### dcm.SocialMediaIcon
+
+Provides an icon for some social media link, as is commonly found in the footer of a website. Icon's purpose is to open the social media page in a separate tab.
 
 #### Attributes
 
-- Alternate: Optional, defaults to Facebook. Name of the alternate account to use
-- Count: number of items to list
-
-TODO move configure, examples, details too specific page
-
-#### Configure
-
-
-``` xml
-<Catalog Name="Facebook">
-	<Settings NodeId="nodeid" AccessToken="token" CachePeriod="seconds between checks, default 900" />
-</Catalog>
-```
-
-#### Examples
-
-``` xml
-<dcm.Facebook />
-```
-
-calls
-
-S: dcmSocialMedia
-F: Facebook
-O: Feed
-
-returns
-
-``` javascript
-[
-	{
-		By: 'from name (entry.from.name)',
-		ById: 'from name (entry.from.id',
-		Posted: 'time posted (entry.created_time)',
-		Message: 'posted message (entry.message)',
-		Picture: 'if a photo post, ulr to picture (entry.type == "photo") ? entry.full_picture : null)',
-		PostId: 'id of the post (entry.id.substring(entry.id.indexOf("_") + 1))'
-	},
-	... etc ...
-]
-```
-
-becomes
-
-``` xml
-<div class="dcm-fb-listing">
-	<div class="dcm-fb-entry">
-		<div class="dcm-fb-header">
-			<div class="dcm-fb-icon">
-				<img src="https://graph.facebook.com/259192910805712/picture?type=small" style="width: 50px;">
-			</div>
-			<div class="dcm-fb-stamp">
-				<h3>Edinger Surgical Options</h3><i>Oct 18 at 11:44 am</i>
-			</div>
-		</div>
-		<div class="dcm-fb-body">
-			<p>Badger is ready to chase squirrels and play fetch 12 weeks after his right TPLO!</p>
-		</div>
-		<div class="dcm-fb-link">
-			<img src="https://scontent.xx.fbcdn.net/v/t1.0-9/14705620_1193053507419643_7383462936684562562_n.jpg?oh=33da27ee09054f2ec4725c77cfdddab4&amp;oe=589B6419" style="max-width: 100%;"><p><a href="http://www.facebook.com/permalink.php?id=259192910805712&amp;story_fbid=1193053507419643" target="_blank">View on Facebook - Share</a>
-		</div>
-	</div>
-	... etc ...	
-</div>
-```
-
-
-					var entry = $('<div class="fb-entry"></div>');
-					var hdr = $('<div class="fb-entry-hdr"></div>');
-					var info = $('<div class="fb-entry-info"></div>');
-
-					hdr.append('<div><img src="https://graph.facebook.com/' + item.ById + '/picture?type=small" style="width: 50px;" /></div>');
-					info.append('<h3>' + item.By + '</h3>');
-					info.append('<i>' + moment(item.Posted).format('MMM D \\a\\t h:mm a') + '</i>');
-
-					hdr.append(info);
-					entry.append(hdr);
-
-					if (item.Message)
-						entry.append('<p>' + item.Message + '</p>');
-					
-					if (item.Picture)
-						entry.append('<img src="' + item.Picture + '" style="max-width: 100%;" />');
-					
-					entry.append('<p><a href="http://www.facebook.com/permalink.php?id='
-						+ item.ById + '&story_fbid=' + item.PostId
-						+ '" target="_blank">View on Facebook - Share</a></p>');
-
-					prom = list.append(entry).promise();
-
-					if (pcnt >= 2)
-						break;
-				}				
-
-
-### dcm.Instagram
-
-TODO document
+- For: social media service to link (Facebook, Instagram, Houzz, LinkedIn, Yelp)
+- Alternate: optional, defaults to `For`
+- Icon: optional, override the default icon for the service
 
 ### dcm.Twitter
 
 TODO not coded
 
+Includes an Twitter feed directly into the local document so that full styling is available.
+
+#### Attributes
+
+- Alternate: Optional, defaults to Twitter. Name of the alternate account to use
+- Count: number of items to list. Defaults to 3.
+
+#### Examples
+
+Overview of how social media feeds work [here.](dcm-Social-Media) More details and examples of the `dcm.Twitter` tag [here.](Web-Tag-Reference-dcm.Twitter) 
+
 ### dcm.TwitterTimelineLoader
 
-Unlike the Twitter tag this uses the Twitter Javascript to load the feed - an easier approach to loading.
+Unlike the Twitter tag this uses the Twitter Javascript library to load the feed - an easier approach to loading, but without the option to style the listing.
 
-TODO document
+#### Attributes
 
-### dcm.ManagedForm
+- Alternate: Optional, defaults to Twitter. Name of the alternate account to use
 
-### dcm.QotD
+#### Examples
 
-### dcm.ServerInfo
+Overview of how social media feeds work [here.](dcm-Social-Media)
+
