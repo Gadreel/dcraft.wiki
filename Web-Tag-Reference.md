@@ -323,7 +323,7 @@ new SelectDirectRequest()
 
 #### Attributes
 
-- For: Social Media service to link (Facebook, Instagram, Houzz, LinkedIn, Yelp)
+- For: Social Media service to link (Facebook, Instagram, Houzz, LinkedIn, Yelp, Google-Plus)
 - Alternate: Optional, defaults to Facebook. Name of the alternate account to use
 - Icon: Optional, override the default icon for the service
 
