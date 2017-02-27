@@ -132,6 +132,8 @@ dcf.CheckInput
 
 ### dcm.BasicCarousel
 
+Typically used for page banners this shows one image at a time from a collection of images selected via the CMS.
+
 #### Attributes
 
 - Gallery: path to the gallery from which all images will load. No default.
@@ -143,11 +145,11 @@ dcf.CheckInput
 
 #### Examples
 
-Use the shows in `/carousel` gallery for image source. Use the 1st part of the URL (`About` for `/About` or `Home` for `/Home`) or if there is bo part then use `Home` (i.e. for URL `/`)
-
 ``` XML
 <dcm.BasicCarousel Gallery="/carousel" Show="Home" PathPart="1">
 ```
+
+Use the shows in `/carousel` gallery for image source. Use the 1st part of the URL (`About` for `/About` or `Home` for `/Home`) or if there is bo part then use `Home` (i.e. for URL `/`)
 
 TODO details about galleries, shows and preloads
 
@@ -160,15 +162,15 @@ Includes an Facebook feed directly into the local document so that full styling 
 - Alternate: Optional, defaults to Facebook. Name of the alternate account to use
 - Count: number of items to list. Defaults to 3.
 
-Overview of how social media feeds work [here.](dcm-Social-Media) More details and examples of the `dcm.Facebook` tag [here.](Web-Tag-Reference-dcm.Facebook) 
-
 #### Examples
-
-Show the latest five posts.
 
 ``` xml
 <dcm.Facebook Count="5" />
 ```
+
+Show the latest five posts.
+
+Overview of how social media feeds work [here.](dcm-Social-Media) More details and examples of the `dcm.Facebook` tag [here.](Web-Tag-Reference-dcm.Facebook) 
 
 ### dcm.Feed
 
@@ -181,8 +183,6 @@ Show the latest five posts.
 - AuthTags: comma list of who can edit this feed. Default authorizations are `Editor`, `Admin` and `Developer`.
 
 #### Examples
-
-Read from the `Blog` feed show the newest first, going back in time, starting with now. Show all blog entries (up to 100).
 
 ``` XML
 <dcm.Feed Channel="Blog">
@@ -200,7 +200,7 @@ Read from the `Blog` feed show the newest first, going back in time, starting wi
 </dcm.Feed>
 ```
 
-Read from the `Announcements` feed show the oldest first, going forward in time, starting with yesterday. Show no more than 12 entries.
+Read from the `Blog` feed show the newest first, going back in time, starting with now. Show all blog entries (up to 100).
 
 ``` XML
 <dcm.Feed Channel="Announcements" Reverse="true" Start="-P1D" Max="12">
@@ -218,6 +218,8 @@ Read from the `Announcements` feed show the oldest first, going forward in time,
 </dcm.Feed>
 ```
 
+Read from the `Announcements` feed show the oldest first, going forward in time, starting with yesterday. Show no more than 12 entries.
+
 More details and examples of the `dcm.Feed` tag [here.](Web-Tag-Reference-dcm.Feed) Overview of how feeds work [here.](dcm-Feeds)
 
 ### dcm.FeedDetail
@@ -230,8 +232,6 @@ More details and examples of the `dcm.Feed` tag [here.](Web-Tag-Reference-dcm.Fe
 - AuthTags: comma list of who can edit this feed. Default authorizations are `Editor`, `Admin` and `Developer`.
 
 #### Examples
-
-Read from the URL to get the page of the feed entry to show. For example `/Announcements/Free-Beer` will cause the article `Free-Beer` to load from the `Announcements` feed. This will be the main article for the page so load the page meta data from the article.
 
 ``` XML
 <dcm.FeedDetail Channel="Announcements" PathPart="1" PageMain="true">
@@ -249,6 +249,8 @@ Read from the URL to get the page of the feed entry to show. For example `/Annou
 
 ```
 
+Read from the URL to get the page of the feed entry to show. For example `/Announcements/Free-Beer` will cause the article `Free-Beer` to load from the `Announcements` feed. This will be the main article for the page so load the page meta data from the article.
+
 TODO more explanation required.
 
 More details and examples of the `dcm.Feed` tag [here.](Web-Tag-Reference-dcm.Feed) Overview of how feeds work [here.](dcm-Feeds)
@@ -259,21 +261,16 @@ Includes an Instagram feed directly into the local document so that full styling
 
 #### Attributes
 
-- For: Social Media service to link (Facebook, Instagram, Houzz, LinkedIn, Yelp, Google-Plus)
 - Alternate: Optional, defaults to Facebook. Name of the alternate account to use
-- Icon: Optional, override the default icon for the service
+- Count: number of items to list. Defaults to 3.
 
 #### Examples
 
+``` xml
+<dcm.Instagram />
+```
+
 Overview of how social media feeds work [here.](dcm-Social-Media) More details and examples of the `dcm.Instagram` tag [here.](Web-Tag-Reference-dcm.Instagram) 
-
-### dcm.QotD
-
-TODO
-
-### dcm.ServerInfo
-
-TODO
 
 ### dcm.SocialMediaIcon
 
@@ -281,9 +278,15 @@ Provides an icon for some social media link, as is commonly found in the footer 
 
 #### Attributes
 
-- For: social media service to link (Facebook, Instagram, Houzz, LinkedIn, Yelp)
+- For: social media service to link (`Facebook`, `Twiiter`, `Instagram`, `Houzz`, `LinkedIn`, `Yelp`, `Google-Plus`)
 - Alternate: optional, defaults to `For`
 - Icon: optional, override the default icon for the service
+
+#### Examples
+
+``` xml
+<dcm.SocialMediaIcon For="Instagram" />
+```
 
 ### dcm.Twitter
 
@@ -298,6 +301,10 @@ Includes an Twitter feed directly into the local document so that full styling i
 
 #### Examples
 
+``` xml
+<dcm.Twitter />
+```
+
 Overview of how social media feeds work [here.](dcm-Social-Media) More details and examples of the `dcm.Twitter` tag [here.](Web-Tag-Reference-dcm.Twitter) 
 
 ### dcm.TwitterTimelineLoader
@@ -309,6 +316,10 @@ Unlike the Twitter tag this uses the Twitter Javascript library to load the feed
 - Alternate: Optional, defaults to Twitter. Name of the alternate account to use
 
 #### Examples
+
+``` xml
+<dcm.TwitterTimelineLoader />
+```
 
 Overview of how social media feeds work [here.](dcm-Social-Media)
 
