@@ -56,6 +56,10 @@
 
 - Date and Time picker controls for UI
 
+- separate packages - dc/dcWeb and dc/dcCms need to be fixed so that we don't need the old packages in the main dc area any more (strip out the key schema) and move to dca instead
+
+- cleanup dcraft-demo packages, no old Cms/Web/Test/Release? consolidate dcCore package?
+
 - Check for Form Changes before leaving a page – in base page and the in CMS (there first)
 
 - For common DB features have a LoadRecord like option that is LoadTenantSettings - puts the tenant id and table name in for you
