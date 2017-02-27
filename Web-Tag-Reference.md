@@ -100,30 +100,51 @@ TODO
 
 TODO
 
-dcf.Form
-dcf.Text
-dcf.Password
-dcf.Hidden
-dcf.Label
-dcf.InputControl
-dcf.Aligned
-dcf.FormButtons
-dcf.SubmitButton
-dcf.AlignedInstructions
-dcf.Instructions
-dcf.ButtonGroup
-dcf.Select
-dcf.TextArea
-dcf.MultiText
-dcf.YesNo
-dcf.RadioGroup
-dcf.HorizRadioGroup
-dcf.RadioButton
-dcf.Checkbox
-dcf.CheckGroup
-dcf.HorizCheckGroup
-dcf.CheckInput
+### dcf.Form
 
+### dcf.Text
+
+### dcf.Password
+
+### dcf.Hidden
+
+### dcf.Label
+
+### dcf.InputControl
+
+### dcf.Aligned
+
+### dcf.FormButtons
+
+### dcf.SubmitButton
+
+### dcf.AlignedInstructions
+
+### dcf.Instructions
+
+### dcf.ButtonGroup
+
+### dcf.Select
+
+### dcf.TextArea
+
+### dcf.MultiText
+
+### dcf.YesNo
+
+### dcf.RadioGroup
+
+### dcf.HorizRadioGroup
+
+### dcf.RadioButton
+
+### dcf.Checkbox
+
+### dcf.CheckGroup
+
+### dcf.HorizCheckGroup
+
+### dcf.CheckInput
 
 ### dcf.ManagedForm
 
@@ -174,6 +195,8 @@ Overview of how social media feeds work [here.](dcm-Social-Media) More details a
 
 ### dcm.Feed
 
+Embed a list of feed summaries (blogs, events, announcements) in the current page.
+
 #### Attributes
 
 - Channel: name of the feed to draw content from. No default.
@@ -223,6 +246,8 @@ Read from the `Announcements` feed show the oldest first, going forward in time,
 More details and examples of the `dcm.Feed` tag [here.](Web-Tag-Reference-dcm.Feed) Overview of how feeds work [here.](dcm-Feeds)
 
 ### dcm.FeedDetail
+
+Embed an article from a feed in the current page, optionally declare the main article of the page.
 
 #### Attributes
 
