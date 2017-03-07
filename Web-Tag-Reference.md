@@ -100,7 +100,21 @@ TODO
 
 TODO
 
+### dcf.AlignedField
+
+### dcf.AlignedInstructions
+
+### dcf.ButtonGroup
+
+### dcf.CheckControl
+
+### dcf.CheckGroup
+
 ### dcf.Form
+
+### dcf.InputControl
+
+### dcf.InputField
 
 ### dcf.Text
 
@@ -110,19 +124,13 @@ TODO
 
 ### dcf.Label
 
-### dcf.InputControl
-
 ### dcf.Aligned
 
 ### dcf.FormButtons
 
 ### dcf.SubmitButton
 
-### dcf.AlignedInstructions
-
 ### dcf.Instructions
-
-### dcf.ButtonGroup
 
 ### dcf.Select
 
@@ -137,10 +145,6 @@ TODO
 ### dcf.HorizRadioGroup
 
 ### dcf.RadioButton
-
-### dcf.Checkbox
-
-### dcf.CheckGroup
 
 ### dcf.HorizCheckGroup
 
