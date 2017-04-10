@@ -33,7 +33,11 @@ default locale in domain, not used in Core
 </Settings>
 ```
 
+Locale and Chron will come from Shared if not overridden in Core config
+
 ### dictionary.xml
+
+In config folder for sites
 
 ``` xml
 <Dictionary>
@@ -50,20 +54,78 @@ default locale in domain, not used in Core
 </Dictionary>
 ```
 
+In dictionary folder for packages.
+
+No such thing as Shared dict.
+
 ## Schema
 
-TODO
+The search for a datatype by name starts at Context and goes up until first match is made.
+
+In Core and Site and Package (package loads into core)
+
+### scheme.xml
+
+In config folder for sites
+
+```
+<Schema>
+</Schema>
+```
+
+In schema folder for packages.
+
+No such thing as Shared schema settings.
 
 ## Service
 
-TODO
+The search for a service by name starts at Context and goes up until first match is made.
 
-define in Package
+In Core and Site (select services from package load into core)
 
-	<xServices>
+May define right in Core or Site:
+
+```
+<Settings>
+	<Services>
 		<Service Name="dga" RunClass="cust.dga.Services" />
-	</xServices>
+	</Services>
+</Settings>
+```
 
+Groovy in folders also works instead of, or in addition to, RunClass but Service must be listed for it to be found
+
+Service Definitions may be found in packages.
+
+define in Package or shared - not in settings at core or site
+
+```
+<ServiceDefinition Name="dga" RunClass="cust.dga.Services">
+	... details, but no Settings unless you are ok with them being overwritten ...
+</ServiceDefinition>
+```
+
+Then in Core or Site (settings are allowed and will start a new instance of the service):
+
+```
+<Settings>
+	<Services>
+		<Service Use="dga" Id="nn">
+			<Settings ... />
+		</Service>
+	</Services>
+</Settings>
+```
+
+If defined in Shared then in config simply say:
+
+```
+<Settings>
+	<Services>
+		<Service Use="nn or id" />
+	</Services>
+</Settings>
+```
 
 ## MIME
 
@@ -95,6 +157,8 @@ In Core and Site and Package (package loads into core)
 </Settings>
 ```
 
+If defined in Shared then the types are automatically imported to Core. If defined in a package in use then the types are automatically imported to Core.
+
 ## API
 
 In Core and Site 
@@ -107,6 +171,8 @@ In Core and Site
 	</Catalog>
 </Settings>
 ```
+
+If defined in Shared then the types are automatically imported to Core. If defined in a package in use then the types are automatically imported to Core.
 
 ## Security and Policy
 
@@ -125,6 +191,8 @@ Bubble = keep going up after applying this policy
 	</Catalog>
 </Settings>
 ```
+
+If defined in Shared then the types are automatically imported to Core. If defined in a package in use then the types are automatically imported to Core.
 
 ## Email
 
@@ -166,6 +234,8 @@ Ignore send list
 </Settings>
 ```
 
+If defined in Shared then the types are automatically imported to Core. If defined in a package in use then the types are automatically imported to Core.
+
 ## Events
 
 In Core and Site
@@ -180,6 +250,8 @@ Bubble = keep going up after triggering this event
 </Settings>
 ```
 
+If defined in Shared then the types are automatically imported to Core. If defined in a package in use then the types are automatically imported to Core.
+
 ## Social Media
 
 In Core and Site
@@ -191,6 +263,8 @@ In Core and Site
 	</Catalog>
 </Settings>
 ```
+
+If defined in Shared then the types are automatically imported to Core. If defined in a package in use then the types are automatically imported to Core.
 
 ## MD Plugins
 
@@ -206,6 +280,8 @@ In Core and Site and Package (package loads into core)
 </Settings>
 ```
 
+If defined in Shared then the types are automatically imported to Core. If defined in a package in use then the types are automatically imported to Core.
+
 ## Web Tags
 
 The search for a tag by name starts at Context and goes up until first match is made.
@@ -219,6 +295,8 @@ In Core and Site and Package (package loads into core)
 	</WebTags>
 </Settings>
 ```
+
+If defined in Shared then the types are automatically imported to Core. If defined in a package in use then the types are automatically imported to Core.
 
 ## Macros (web plus)
 
@@ -234,6 +312,8 @@ In Core and Site and Package (package loads into core)
 </Settings>
 ```
 
+If defined in Shared then the types are automatically imported to Core. If defined in a package in use then the types are automatically imported to Core.
+
 ## Script Instructions
 
 The search for an instruction by name starts at Context and goes up until first match is made.
@@ -248,6 +328,8 @@ In Core and Site and Package (package loads into core)
 </Settings>
 ```
 
+If defined in Shared then the types are automatically imported to Core. If defined in a package in use then the types are automatically imported to Core.
+
 ## Script Data Type
 
 The search for a data type by name starts at Context and goes up until first match is made.
@@ -261,6 +343,152 @@ In Core and Site and Package (package loads into core)
 	</ScriptType>
 </Settings>
 ```
+
+If defined in Shared then the types are automatically imported to Core. If defined in a package in use then the types are automatically imported to Core.
+
+## Modules
+
+Only in packages and core, not at other levels.
+
+In packages or shared define modules:
+
+```
+<ModuleDefinition Name="Web" RunClass="dcraft.web.WebModule">
+	... details, but no Settings unless you are ok with them being overwritten ...
+</ModuleDefinition>
+```
+
+In core
+
+```
+<Modules>
+	<Module Use="Web" Id="nn">
+		<Settings ... />
+	</Module>
+</Modules>
+```
+
+if defined in Shared then enable in Core:
+
+```
+<Modules>
+	<Module Id="nn" />
+</Modules>
+```
+
+
+## Trust
+
+```
+<Settings>
+	<TrustCertificate Thumb="995577..." />
+</Settings>
+```
+
+If defined in Shared then the certs are automatically imported to Core. If defined in a package in use then the certs are automatically imported to Core.
+
+## Certificate
+
+```
+<Settings>
+	<Certificate Name="*.example.com" File="example.jks" Password="aabbccddee" />
+</Settings>
+```
+
+If defined in Shared then the certs are automatically imported to Core. If defined in a package in use then the certs are automatically imported to Core. 
+
+## Buckets
+
+In Core or Site.
+
+```
+<Settings>
+	<Buckets>
+		<Bucket Name="Learning" ReadAuthTags="User" WriteAuthTags="EdCoordinator,Staff,Admin" RootFolder="/files/learning" />
+	</Buckets>
+</Settings>
+```
+
+In packages or shared:
+
+```
+<BucketDefinition Name="Learning" ReadAuthTags="User"
+	WriteAuthTags="EdCoordinator,Staff,Admin" RootFolder="/files/learning" />
+```
+
+then in core, site or shared
+
+```
+<Settings>
+	<Buckets>
+		<Bucket Use="Learning" Id="nn">
+			<Settings ... />
+		</Bucket>
+	</Buckets>
+</Settings>
+```
+
+If from shared then enable in core or site using
+
+```
+<Settings>
+	<Buckets>
+		<Bucket Id="nn" />
+	</Buckets>
+</Settings>
+```
+
+## Schedule
+
+In Core or Site.
+
+```
+<Settings>
+	<Schedules>
+		<CommonSchedule Title="ABC Nightly BATCH" RunClass="abc.DailyTest" View="Daily">
+			<Daily>
+				<Schedule At="09:00" RunIfMissed="False" />
+			</Daily>
+		</CommonSchedule>
+	</Schedules>
+</Settings>
+```
+
+In packages or shared:
+
+```
+<ScheduleDefinition Name="ABC-Nightly">
+	<CommonSchedule Title="ABC Nightly BATCH" RunClass="abc.DailyTest" View="Daily">
+		<Daily>
+			<Schedule At="09:00" RunIfMissed="False" />
+		</Daily>
+	</CommonSchedule>
+</ScheduleDefinition>
+```
+
+then in core, site or shared
+
+```
+<Settings>
+	<Schedules>
+		<Schedule Use="ABC-Nightly" Id="nn">
+			<Settings ... />
+		</Schedule>
+	</Schedules>
+</Settings>
+```
+
+If from shared then enable in core or site using
+
+```
+<Settings>
+	<Schedules>
+		<Schedule Id="nn" />
+	</Schedules>
+</Settings>
+```
+
+
 
 
 
