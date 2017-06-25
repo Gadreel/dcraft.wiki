@@ -1,3 +1,62 @@
+
+## Coding
+
+### Config Attribute
+
+```
+<Config Locale="x-pig-latin" Chronology="America/Chicago" />
+```
+
+cascades through each tier until a match is made
+
+```
+ResourceHub.getResources().getConfig().getAttribute("Chronology")
+```
+
+### Config First Tag List
+
+```
+<Locale Name="x-pig-latin" />
+<Locale Name="en" />
+```
+
+cascades through each tier until a match is made, combine all results from that tier level
+
+```
+ResourceHub.getResources().getConfig().getTagList("Locale")
+```
+
+### Config Deep Tag List
+
+```
+<MimeDef Ext="html" Type="text/html" Compress="True" />
+<MimeDef Ext="shtml" Type="text/html" Compress="True" />
+```
+
+cascades through each tier, combine all results 
+
+```
+ResourceHub.getResources().getConfig().getTagListDeep("MimeDef")
+```
+
+### Config Deep Tag List
+
+```
+<Service.Definition Name="dga" RunClass="cust.dga.Services">
+	... details, but no Settings unless you are ok with them being overwritten ...
+</Service.Definition>
+```
+
+cascades through each tier, combine all results 
+
+```
+ResourceHub.getResources().getConfig().getTagListDeep("Service.Definition")
+```
+
+
+
+
+
 TODO
 
 ## Locale
@@ -24,7 +83,7 @@ supported locales in sites, not used in core, is in package to indicate what loc
 ```
 
 default locale in domain, not used in Core
-(a redirect to example.com after this will still keep the locale in session)
+(a redirect to example.com after this will still keep the locale in session?)
 
 ```
 <Settings>
@@ -87,9 +146,7 @@ May define right in Core or Site:
 
 ```
 <Settings>
-	<Services>
-		<Service Name="dga" RunClass="cust.dga.Services" />
-	</Services>
+	<Service Name="dga" RunClass="cust.dga.Services" />
 </Settings>
 ```
 
@@ -109,21 +166,17 @@ Then in Core or Site (settings are allowed and will start a new instance of the 
 
 ```
 <Settings>
-	<Services>
-		<Service Use="dga" Id="nn">
-			<Settings ... />
-		</Service>
-	</Services>
+	<Service Use="dga" Id="nn">
+		<Settings ... />
+	</Service>
 </Settings>
 ```
 
-If defined in Shared then in config simply say:
+If defined in Shared (outside of settings) then in config simply say:
 
 ```
 <Settings>
-	<Services>
-		<Service Use="nn or id" />
-	</Services>
+	<Service Use="nn or id" />
 </Settings>
 ```
 
@@ -135,25 +188,23 @@ In Core and Site and Package (package loads into core)
 
 ```
 <Settings>
-	<MimeList>
-		<MimeDef Ext="html" Type="text/html" Compress="True" />
-		<MimeDef Ext="shtml" Type="text/html" Compress="True" />
-		<MimeDef Ext="xml" Type="text/xml" Compress="True" />
-		<MimeDef Ext="txt" Type="text/plain" Compress="True" />
-		<MimeDef Ext="jpg" Type="image/jpeg" />
-		<MimeDef Ext="png" Type="image/png" />
-		<MimeDef Ext="gif" Type="image/gif" />
-		<MimeDef Ext="css" Type="text/css" Compress="True" />
-		<MimeDef Ext="json" Type="application/json" Compress="True" />
-		<MimeDef Ext="js" Type="application/javascript" Compress="True" />
-		<MimeDef Ext="yaml" Type="text/yaml" Compress="True" />
-		<MimeDef Ext="woff" Type="application/x-font-woff" />
-		<MimeDef Ext="woff2" Type="application/font-woff2" />
-		<MimeDef Ext="cur" Type="image/vnd.microsoft.icon" />
-		<MimeDef Ext="ico" Type="image/vnd.microsoft.icon" />
-		<MimeDef Ext="svg" Type="image/svg+xml" />
-		<MimeDef Ext="pdf" Type="application/pdf" />
-	</MimeList>
+	<MimeDef Ext="html" Type="text/html" Compress="True" />
+	<MimeDef Ext="shtml" Type="text/html" Compress="True" />
+	<MimeDef Ext="xml" Type="text/xml" Compress="True" />
+	<MimeDef Ext="txt" Type="text/plain" Compress="True" />
+	<MimeDef Ext="jpg" Type="image/jpeg" />
+	<MimeDef Ext="png" Type="image/png" />
+	<MimeDef Ext="gif" Type="image/gif" />
+	<MimeDef Ext="css" Type="text/css" Compress="True" />
+	<MimeDef Ext="json" Type="application/json" Compress="True" />
+	<MimeDef Ext="js" Type="application/javascript" Compress="True" />
+	<MimeDef Ext="yaml" Type="text/yaml" Compress="True" />
+	<MimeDef Ext="woff" Type="application/x-font-woff" />
+	<MimeDef Ext="woff2" Type="application/font-woff2" />
+	<MimeDef Ext="cur" Type="image/vnd.microsoft.icon" />
+	<MimeDef Ext="ico" Type="image/vnd.microsoft.icon" />
+	<MimeDef Ext="svg" Type="image/svg+xml" />
+	<MimeDef Ext="pdf" Type="application/pdf" />
 </Settings>
 ```
 
@@ -274,9 +325,7 @@ In Core and Site and Package (package loads into core)
 
 ```
 <Settings>
-	<MarkdownPlugins>
-		...
-	</MarkdownPlugins>
+	<MarkdownPlugin ... />
 </Settings>
 ```
 
@@ -290,9 +339,7 @@ In Core and Site and Package (package loads into core)
 
 ```
 <Settings>
-	<WebTags>
-		...
-	</WebTags>
+	<WebTag ... />
 </Settings>
 ```
 
@@ -428,7 +475,7 @@ then in core, site or shared
 </Settings>
 ```
 
-If from shared then enable in core or site using
+If from shared (outside of Settings) then enable in core or site using
 
 ```
 <Settings>
@@ -478,7 +525,7 @@ then in core, site or shared
 </Settings>
 ```
 
-If from shared then enable in core or site using
+If from shared (outside of settings) then enable in core or site using
 
 ```
 <Settings>
